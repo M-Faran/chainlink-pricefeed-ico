@@ -17,6 +17,7 @@ A decentralized Initial Coin Offering (ICO) smart contract that uses Chainlink o
 - ERC20 token contract with capped supply
 - Owner-only minting functionality
 - 10% of total supply allocated to deployer
+- 40% of total supply allocated to the ICO
 - Configurable maximum supply
 
 ### MyCoinICO.sol
@@ -38,7 +39,6 @@ A decentralized Initial Coin Offering (ICO) smart contract that uses Chainlink o
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v16+)
 - [Foundry](https://getfoundry.sh/)
 - [Git](https://git-scm.com/)
 
@@ -46,8 +46,8 @@ A decentralized Initial Coin Offering (ICO) smart contract that uses Chainlink o
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/chainlink-price-feed-ico.git
-cd chainlink-price-feed-ico
+git clone https://github.com/m-faran/chainlink-pricefeed-ico
+cd chainlink-pricefeed-ico
 
 # Install dependencies
 forge install
@@ -65,8 +65,8 @@ forge test
 # Run tests with verbosity
 forge test -vvv
 
-# Run fuzz tests specifically
-forge test --match-contract MyCoinICOFuzzTest
+# Run tests specifically
+forge test --match-test test_Constructor
 
 # Run tests with gas reporting
 forge test --gas-report
@@ -81,7 +81,7 @@ forge test --gas-report
 anvil
 
 # Deploy contracts (in another terminal)
-forge script script/DeployMyCoinICO.s.sol --rpc-url http://localhost:8545 --private-key <PRIVATE_KEY> --broadcast
+forge script script/Deploy.s.sol --rpc-url http://localhost:8545 --private-key <PRIVATE_KEY> --broadcast
 ```
 
 ### Testnet Deployment
@@ -101,54 +101,6 @@ SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/your_project_id
 ETHERSCAN_API_KEY=your_etherscan_api_key
 ```
 
-## 📊 Contract Addresses
-
-### Sepolia Testnet
-- **MyCoin Token**: `0x...` (Add after deployment)
-- **ICO Contract**: `0x...` (Add after deployment)
-- **ETH/USD Price Feed**: `0x694AA1769357215DE4FAC081bf1f309aDC325306`
-
-## 💡 Usage Examples
-
-### Purchasing Tokens
-
-Send ETH directly to the ICO contract:
-
-```solidity
-// The contract automatically converts ETH to tokens based on current price
-// Example: If ETH = $2000 and you send 0.01 ETH ($20), you get 10 tokens
-```
-
-### Checking Token Price
-
-```solidity
-// Get current ETH price from Chainlink
-int256 ethPrice = icoContract.getChainlinkLatestRoundData();
-
-// Calculate tokens for specific ETH amount
-uint256 tokens = icoContract.amountToMint(ethAmount);
-```
-
-## 🧪 Testing Strategy
-
-The project includes comprehensive test suites:
-
-### Unit Tests
-- Individual function testing
-- State validation
-- Error condition verification
-
-### Fuzz Tests
-- Random input testing across realistic ranges
-- Edge case discovery
-- Mathematical precision validation
-- Multi-user interaction scenarios
-
-### Integration Tests
-- Cross-contract interactions
-- Chainlink oracle integration
-- End-to-end purchase flow
-
 ## 🔒 Security Features
 
 - **Reentrancy Protection**: Custom modifier prevents reentrancy attacks
@@ -166,11 +118,11 @@ The project includes comprehensive test suites:
 ├── test/
 │   ├── MyCoinTest.t.sol        # Token contract tests
 │   ├── MyCoinICOTest.t.sol     # ICO contract tests
-│   └── MyCoinICOFuzzTest.t.sol # Comprehensive fuzz tests
+│   └── /mocks/MockV3Aggregator # Mock contract
 ├── script/
 │   └── DeployMyCoinICO.s.sol   # Deployment script
-├── lib/                        # Dependencies (Forge)
-└── foundry.toml               # Foundry configuration
+├── lib/                        # Dependencies
+└── foundry.toml                # Foundry configuration
 ```
 
 ## 📈 Price Calculation Logic
@@ -200,7 +152,7 @@ The project includes comprehensive test suites:
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ## ⚠️ Disclaimers
 
@@ -211,8 +163,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support & Contact
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/chainlink-price-feed-ico/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/chainlink-price-feed-ico/discussions)
+- **Issues**: [GitHub Issues](https://github.com/m-faran/chainlink-pricefeed-ico/issues)
 
 ## 🙏 Acknowledgments
 
